@@ -1,0 +1,53 @@
+{
+  "summary": "Iteration 3: Tested email/password auth endpoints, PDF blob download implementation, Settings > Users password fields, and inline error handling. All core flows working. Found and fixed one security bug: GET /api/auth/users was exposing password_hash in response.",
+  "backend_issues": {
+    "critical": [],
+    "minor": [
+      {
+        "endpoint": "GET /api/auth/users",
+        "issue": "Was exposing password_hash field in response (security leak). FIXED: added password_hash to MongoDB projection exclusion.",
+        "priority": "MEDIUM"
+      }
+    ]
+  },
+  "frontend_issues": {
+    "ui_bugs": [],
+    "integration_issues": [],
+    "design_issues": []
+  },
+  "test_report_links": [
+    "/app/backend/tests/test_auth_v3.py",
+    "/app/test_reports/pytest/pytest_results_iter3.xml"
+  ],
+  "action_items": [],
+  "critical_code_review_comments": [
+    "Fixed: GET /api/auth/users was leaking password_hash. Now excluded via MongoDB projection."
+  ],
+  "updated_files": [
+    "/app/backend/auth.py (line 170 - exclude password_hash from GET /auth/users projection)",
+    "/app/backend/tests/test_auth_v3.py"
+  ],
+  "success_rate": {
+    "backend": "100% (10/10 tests pass)",
+    "frontend": "100%"
+  },
+  "seed_data_creation": "Created and deleted uilogintest@x.com for UI testing. Cleaned up.",
+  "retest_needed": false,
+  "should_main_agent_self_test": false,
+  "context_for_next_testing_agent": "Email+password auth fully working. PDF download uses fetch+blob (no window.open). Settings > Users has password field in Add User modal and key icon (set-pw) per user row. GET /api/auth/users no longer leaks password_hash. All features from iteration_3 are verified.",
+  "test_results": {
+    "email_login_valid_credentials": "PASS",
+    "email_login_wrong_password_400": "PASS",
+    "email_login_google_only_user_400_with_google_msg": "PASS",
+    "create_user_with_password": "PASS",
+    "password_hash_not_in_users_list": "PASS (after fix)",
+    "set_password_patch_then_login": "PASS",
+    "login_page_two_tabs": "PASS",
+    "email_tab_shows_form": "PASS",
+    "wrong_creds_inline_error": "PASS",
+    "settings_add_user_has_password_field": "PASS",
+    "settings_key_icon_per_user": "PASS",
+    "broker_login_sees_only_own_orders": "PASS",
+    "pdf_uses_fetch_blob_not_window_open": "PASS (code verified)"
+  }
+}

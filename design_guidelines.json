@@ -1,0 +1,126 @@
+{
+  "project_name": "BillMaster Cloud ERP",
+  "theme": "light",
+  "archetype": "Archetype 4 (Swiss & High-Contrast) - Adapted for Professional Blue/Gray ERP",
+  "design_principles": [
+    "Information Clarity over Decoration: Every pixel serves data legibility.",
+    "The 'Control Room' Aesthetic: Dense, structured, highly functional grids.",
+    "Optical Alignment: F-pattern scanning, left-aligned data, clear visual hierarchy.",
+    "Tactical Minimalism: Replace soft shadows with crisp 1px borders and distinct surface colors."
+  ],
+  "color_palette": {
+    "background": {
+      "app": "#F8FAFC",
+      "surface": "#FFFFFF",
+      "sidebar": "#0F172A"
+    },
+    "text": {
+      "primary": "#0F172A",
+      "secondary": "#475569",
+      "disabled": "#94A3B8"
+    },
+    "primary": {
+      "default": "#2563EB",
+      "hover": "#1D4ED8",
+      "foreground": "#FFFFFF"
+    },
+    "borders": {
+      "default": "#E2E8F0",
+      "focus": "#60A5FA"
+    },
+    "semantic_status": {
+      "DRAFT": {
+        "bg": "#F1F5F9",
+        "text": "#475569",
+        "border": "#CBD5E1"
+      },
+      "FINAL": {
+        "bg": "#ECFDF5",
+        "text": "#059669",
+        "border": "#6EE7B7"
+      },
+      "MODIFIED": {
+        "bg": "#FFFBEB",
+        "text": "#D97706",
+        "border": "#FCD34D"
+      },
+      "CANCELLED": {
+        "bg": "#FEF2F2",
+        "text": "#DC2626",
+        "border": "#FCA5A5"
+      }
+    }
+  },
+  "typography": {
+    "font_family": {
+      "headings": "Manrope, sans-serif",
+      "body": "'IBM Plex Sans', sans-serif",
+      "mono": "'JetBrains Mono', monospace"
+    },
+    "scales": {
+      "h1": "text-3xl sm:text-4xl font-bold tracking-tight",
+      "h2": "text-2xl sm:text-3xl font-semibold tracking-tight",
+      "h3": "text-xl font-semibold tracking-tight",
+      "body": "text-sm text-slate-700 leading-relaxed",
+      "small": "text-xs font-medium uppercase tracking-wider text-slate-500"
+    }
+  },
+  "spacing_and_layout": {
+    "dashboard_grid": "grid-cols-1 md:grid-cols-12 gap-4 sm:gap-6",
+    "sidebar": "w-64 fixed left-0 h-screen",
+    "main_content": "ml-64 p-6 sm:p-8",
+    "forms": "grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-6",
+    "density": "Compact. Avoid excessive padding in data tables (use p-2 or py-2 px-3)."
+  },
+  "components": {
+    "buttons": {
+      "style": "Flat, sharp corners (rounded-md), no shadow.",
+      "primary": "bg-blue-600 text-white hover:bg-blue-700 transition-colors",
+      "secondary": "bg-white border border-slate-300 text-slate-700 hover:bg-slate-50"
+    },
+    "cards": {
+      "style": "Flat solid background, 1px border-slate-200, no shadow. rounded-lg."
+    },
+    "data_tables": {
+      "style": "Dense, highly structured.",
+      "header": "bg-slate-50 border-b border-slate-200 text-xs uppercase text-slate-500 font-semibold tracking-wider",
+      "rows": "border-b border-slate-100 hover:bg-blue-50/50 transition-colors. Zebra striping optional (even:bg-slate-50/30).",
+      "cells": "py-2 px-3 text-sm"
+    },
+    "forms": {
+      "inputs": "rounded-md border-slate-300 focus:border-blue-500 focus:ring-1 focus:ring-blue-500 text-sm bg-white",
+      "labels": "text-sm font-semibold text-slate-700 mb-1 block"
+    },
+    "badges": {
+      "style": "rounded-full px-2.5 py-0.5 text-xs font-bold border"
+    }
+  },
+  "icons": {
+    "library": "@phosphor-icons/react",
+    "style": "Weight: bold or regular, size 16px to 20px for inline UI."
+  },
+  "accessibility": {
+    "contrast": "Ensure APCA/WCAG AA contrast. All interactive elements must have explicit focus states.",
+    "testing": "All key elements MUST use data-testid attributes (e.g., data-testid='order-table', data-testid='submit-billing-btn')."
+  },
+  "media": {
+    "images": [
+      {
+        "category": "auth_background",
+        "url": "https://images.unsplash.com/photo-1766785368863-f2188a8c8b32?crop=entropy&cs=srgb&fm=jpg&ixid=M3w3NDQ2NDJ8MHwxfHNlYXJjaHwyfHxtb2Rlcm4lMjBsb2dpc3RpY3MlMjBoaWdod2F5JTIwdHJ1Y2tzfGVufDB8fHx8MTc3NjE4MTYyNHww&ixlib=rb-4.1.0&q=85",
+        "description": "Two semi-trucks driving on a highway. Use as the left/right split background on the login screen.",
+        "treatment": "Overlay with a very subtle blue gradient (bg-blue-900/40) or keep bright depending on text placement."
+      }
+    ]
+  },
+  "instructions_to_main_agent": [
+    "Install @phosphor-icons/react for icons.",
+    "Do NOT use 'Inter' font. Use 'Manrope' for headings and 'IBM Plex Sans' for body. This is crucial for the Technical ERP aesthetic.",
+    "This is an ERP system. Do NOT use soft, fluffy designs or glassmorphism. Stick to crisp edges, 1px borders, and solid backgrounds.",
+    "For the dashboard, customize Shadcn Table to be dense. Avoid card wrappers around the table if it spans full width; just use border-collapse.",
+    "In the Billing form, prioritize a dense multi-column grid layout so field agents/brokers don't have to scroll endlessly.",
+    "Remember the RBAC rules: Credit checkbox ONLY visible for SUPER_ADMIN. Price fields HIDDEN for BROKER. Handle these via conditional rendering in React.",
+    "Ensure the Google OAuth login page looks professional: Split screen with the provided auth_background image on one side, and the clean login form on the other.",
+    "Always use the exact semantic status colors defined in the semantic_status palette for the DRAFT, FINAL, MODIFIED, and CANCELLED badges."
+  ]
+}
